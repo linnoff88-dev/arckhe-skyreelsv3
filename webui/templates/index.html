@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ARCKHÉ SkyReels V3 3.49.19</title>
@@ -59,7 +60,7 @@
     margin-top: 5px;
     line-height: 1.4;
   }
-  .hint.warn { color: #f59e0b; }
+  .hint.warn { color: #6C67BD; }
   .hint.info { color: #60a5fa; }
   .hint.muted { color: #444; font-style: italic; }
 
@@ -112,7 +113,7 @@
     margin-bottom: 16px;
     line-height: 1.5;
   }
-  .task-desc .time-est { color: #f59e0b; font-weight: 600; }
+  .task-desc .time-est { color: #6C67BD; font-weight: 600; }
 
   .divider { border: none; border-top: 1px solid #222; margin: 16px 0; }
 
@@ -741,10 +742,10 @@
     transition: all .2s; white-space: nowrap;
   }
   .nq-action-btn.run:hover      { border-color: #7c3aed; color: #a78bfa; background: #1a1040; }
-  .nq-action-btn.finalize:hover { border-color: #f59e0b; color: #fbbf24; }
+  .nq-action-btn.finalize:hover { border-color: #6C67BD; color: #AA85B1; }
   .nq-action-btn.danger:hover   { border-color: #ef4444; color: #f87171; background: #1a0808; }
-  .nq-action-btn.reset          { border-color: #b45309; color: #f59e0b; }
-  .nq-action-btn.reset:hover    { border-color: #f59e0b; color: #fbbf24; background: #1a1000; }
+  .nq-action-btn.reset          { border-color: #b45309; color: #6C67BD; }
+  .nq-action-btn.reset:hover    { border-color: #6C67BD; color: #AA85B1; background: #1a1000; }
   .nq-action-btn.danger2        { border-color: #7f1d1d; color: #f87171; }
   .nq-action-btn.danger2:hover  { border-color: #ef4444; color: #fca5a5; background: #1a0808; }
   .nq-action-btn:disabled       { opacity: 0.4; cursor: not-allowed; }
@@ -916,7 +917,7 @@
   .proj-folder-body { display:none; }
   .proj-folder-section.open .proj-folder-body { display:block; }
   .proj-file-list { display:flex; flex-direction:column; gap:0; padding:0 14px 10px; }
-  .proj-file-row { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid #16161e; font-size:.82rem; }
+  .proj-file-row { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid #1a1a2e; font-size:.82rem; }
   .proj-file-name { flex:1; color:#c0c0d0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .proj-file-size { color:#555; font-size:.75rem; min-width:50px; text-align:right; }
   .proj-file-btn { background:none; border:1px solid #2a2a3a; border-radius:4px; color:#888; font-size:.72rem; padding:2px 7px; cursor:pointer; }
@@ -948,7 +949,7 @@
   .ep-job-label { font-size:.83rem; color:#d0d0d0; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .ep-job-badge { font-size:.7rem; padding:2px 7px; border-radius:10px; white-space:nowrap; flex-shrink:0; }
   .ep-job-badge.idle    { background:#1e1e2e; color:#666; border:1px solid #333; }
-  .ep-job-badge.running { background:#2a1e00; color:#f59e0b; border:1px solid #7a4e00; }
+  .ep-job-badge.running { background:#2a1e00; color:#6C67BD; border:1px solid #7a4e00; }
   .ep-job-badge.done    { background:#0a2a0a; color:#6fcf6f; border:1px solid #2a5a2a; }
   .ep-job-badge.error   { background:#2a0a0a; color:#f87171; border:1px solid #5a2020; }
   .ep-job-meta { font-size:.72rem; color:#555; white-space:nowrap; flex-shrink:0; }
@@ -1006,6 +1007,34 @@
   .gen-ep-spinner.active { display:flex; }
   @keyframes spin { to { transform:rotate(360deg); } }
   .gen-ep-spin { display:inline-block; animation:spin 1s linear infinite; }
+
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
 </style>
 </head>
 <body>
@@ -1156,7 +1185,7 @@
             <span class="slider"></span>
           </label>
           <div>
-            <span>Low VRAM <span style="color:#f59e0b;font-size:.75rem">— obrigatório</span></span>
+            <span>Low VRAM <span style="color:#6C67BD;font-size:.75rem">— obrigatório</span></span>
             <div class="hint" style="margin-top:2px">FP8 (38 GB → 19 GB) + block offload (1 bloco por vez na GPU). Necessário para o modelo 19B.</div>
           </div>
         </div>
@@ -1917,7 +1946,7 @@ function buildNqCard(nq) {
       ? `<button class="nq-mini-btn run" onclick="event.stopPropagation();runNq(${nq.id})" title="Continuar: executar cenas idle">▶</button>`
       : '';
   const retryBtn = hasErrorJobs && nq.status !== 'running'
-    ? `<button class="nq-mini-btn" style="color:#f59e0b;border-color:#b45309" onclick="event.stopPropagation();retryNq(${nq.id})" title="Repetir do erro">↩</button>`
+    ? `<button class="nq-mini-btn" style="color:#6C67BD;border-color:#b45309" onclick="event.stopPropagation();retryNq(${nq.id})" title="Repetir do erro">↩</button>`
     : '';
   const epBadge = nq.ep_code
     ? `<span style="font-size:.65rem;font-weight:700;color:#818cf8;background:#1e1b4b;border:1px solid #3730a3;border-radius:3px;padding:1px 5px;flex-shrink:0">${nq.ep_code}</span>`
@@ -3162,7 +3191,7 @@ async function createNewProject() {
 // -- Episódios --
 
 function buildEpisodeCard(ep, projectName) {
-  const clr = ep.running ? '#f59e0b' : ep.error ? '#ef4444'
+  const clr = ep.running ? '#6C67BD' : ep.error ? '#ef4444'
               : (ep.done === ep.total && ep.total > 0) ? '#6fcf6f' : '#888';
   const txt = ep.running ? '\u25B6 Rodando' : `${ep.done}/${ep.total} cenas`;
   const safeName     = ep.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
@@ -4232,7 +4261,7 @@ refreshNamedQueues();
     <!-- Step 2 footer -->
     <div class="modal-footer" id="gen-ep-step2-footer" style="display:none;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="gen-ep-btn" onclick="_showGenStep(1)">&#x2190; Voltar</button>
-      <button class="gen-ep-btn" onclick="resetGenEpisodeModal()" title="Descartar cenas geradas e recomeçar do passo 1" style="color:#f59e0b;border-color:#b45309">&#x21BA; Nova gera&#x00E7;&#x00E3;o</button>
+      <button class="gen-ep-btn" onclick="resetGenEpisodeModal()" title="Descartar cenas geradas e recomeçar do passo 1" style="color:#6C67BD;border-color:#b45309">&#x21BA; Nova gera&#x00E7;&#x00E3;o</button>
       <div style="flex:1"></div>
       <button class="gen-ep-btn primary" onclick="createEpisodeFromGen()">Criar Fila &#x25BA;</button>
     </div>
@@ -4259,7 +4288,7 @@ refreshNamedQueues();
       <textarea id="sys-prompt-ta" class="proj-config-input" style="flex:1;min-height:420px;font-size:.78rem;font-family:monospace;line-height:1.6;resize:vertical"></textarea>
     </div>
     <div class="modal-footer" style="display:flex;gap:8px">
-      <button class="gen-ep-btn" onclick="resetSysPrompt()" style="color:#f59e0b;border-color:#b45309">↺ Restaurar padrêo</button>
+      <button class="gen-ep-btn" onclick="resetSysPrompt()" style="color:#6C67BD;border-color:#b45309">↺ Restaurar padrêo</button>
       <div style="flex:1"></div>
       <button class="gen-ep-btn" onclick="closeSysPromptModal()">Cancelar</button>
       <button class="gen-ep-btn primary" onclick="saveSysPrompt()">💾 Salvar</button>

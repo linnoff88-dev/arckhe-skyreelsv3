@@ -156,7 +156,7 @@ result/
 *.mp4
 *.pt
 *.wav
-*.png
+# *.png
 *.mp3
 
 

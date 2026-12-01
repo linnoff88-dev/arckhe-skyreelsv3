@@ -1,36 +1,38 @@
-ï»¿<p align="center">
+[![arckhe-skyreelsv3 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-skyreelsv3/)
+
+<p align="center">
   <img src="assets/logo2.png" alt="SkyReels Logo" width="40%">
 </p>
 
-<h1 align="center">SkyReels V3 ê¢â¬â ARCKHÉ Web UI</h1>
+<h1 align="center">SkyReels V3 — ARCKHÉ AI Web UI</h1>
 
 <p align="center">
-  Fork do <a href="https://github.com/SkyworkAI/SkyReels-V3">SkyworkAI/SkyReels-V3</a> com Web UI completa para produêÂ§êÂ£o de episêÂ³dios em batch.
+  Fork do <a href="https://github.com/SkyworkAI/SkyReels-V3">SkyworkAI/SkyReels-V3</a> com Web UI completa para produção de episódios em batch.
 </p>
 
 ---
 
-## O que êÂ© este projeto
+## O que é este projeto
 
-Este repositêÂ³rio êÂ© um fork do modelo de geraêÂ§êÂ£o de vêÂ­deo **SkyReels V3**, com uma interface Web (Web UI) construêÂ­da sobre ele para produêÂ§êÂ£o de vêÂ­deos em escala ê¢â¬â especialmente sêÂ©ries animadas com mêÂºltiplos personagens e cenas.
+Este repositório é um fork do modelo de geração de vídeo **SkyReels V3**, com uma interface Web (Web UI) construída sobre ele para produção de vídeos em escala — especialmente séries animadas com múltiplos personagens e cenas.
 
-> **Em uso:** este projeto êÂ© consumido hoje pela plataforma
+> **Em uso:** este projeto é consumido hoje pela plataforma
 > [`imkt4`](https://github.com/linnoff88-dev/imkt4) (orquestrador multi-tenant de
-> pipelines de mêÂ­dia) como worker macro de geraêÂ§êÂ£o de vêÂ­deo por roteiro.
-> A partir da v3.49, a Web UI expêÂµe `/health`, webhook callback em
+> pipelines de mídia) como worker macro de geração de vídeo por roteiro.
+> A partir da v3.49, a Web UI expõe `/health`, webhook callback em
 > `/nqueues/<id>/run?callback_url=...` e `resume-from-error` justamente
-> para esse caso de uso ê¢â¬â ver [CHANGELOG 3.49.19](doc/CHANGELOG.md).
-> A interface continua 100% utilizêÂ¡vel standalone.
+> para esse caso de uso — ver [CHANGELOG 3.49.19](doc/CHANGELOG.md).
+> A interface continua 100% utilizável standalone.
 
 ### Funcionalidades adicionadas neste fork
 
-- **Web UI completa** ê¢â¬â geraêÂ§êÂ£o individual ou em fila, sem linha de comando
-- **Named Queues** ê¢â¬â filas nomeadas com dezenas de cenas, controle por cena, retomada apêÂ³s erro
-- **Suporte a `talking_avatar` na UI** ê¢â¬â imagem de personagem + êÂ¡udio MP3 ê¢â â vêÂ­deo falante
-- **ImportaêÂ§êÂ£o de episêÂ³dio via JSON** ê¢â¬â uma cena por objeto, suporte a tipos mistos
-- **EdiêÂ§êÂ£o de cenas em runtime** ê¢â¬â altere prompt, seed, resoluêÂ§êÂ£o sem reiniciar a fila
-- **FinalizaêÂ§êÂ£o automêÂ¡tica** ê¢â¬â concatenaêÂ§êÂ£o das cenas concluêÂ­das em um vêÂ­deo final via ffmpeg
-- **Galeria de vêÂ­deos** ê¢â¬â visualizaêÂ§êÂ£o de todos os vêÂ­deos gerados com player e privacidade por card
+- **Web UI completa** — geração individual ou em fila, sem linha de comando
+- **Named Queues** — filas nomeadas com dezenas de cenas, controle por cena, retomada após erro
+- **Suporte a `talking_avatar` na UI** — imagem de personagem + áudio MP3 → vídeo falante
+- **Importação de episódio via JSON** — uma cena por objeto, suporte a tipos mistos
+- **Edição de cenas em runtime** — altere prompt, seed, resolução sem reiniciar a fila
+- **Finalização automática** — concatenação das cenas concluídas em um vídeo final via ffmpeg
+- **Galeria de vídeos** — visualização de todos os vídeos gerados com player e privacidade por card
 
 ---
 
@@ -45,10 +47,10 @@ Este repositêÂ³rio êÂ© um fork do modelo de geraêÂ§êÂ£o de v
 
 ---
 
-## InstalaêÂ§êÂ£o
+## Instalação
 
 ```bash
-git clone https://github.com/linnoff88-dev/skyreelsv3
+git clone https://github.com/linnoff88-dev/arckhe-skyreelsv3
 cd skyreelsv3
 
 python3.12 -m venv .venv
@@ -57,12 +59,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # Opcional mas recomendado
-pip install flash-attn --no-build-isolation  # atenêÂ§êÂ£o flash (hardware compatêÂ­vel)
+pip install flash-attn --no-build-isolation  # atenção flash (hardware compatível)
 pip install xfuser                           # multi-GPU
 pip install torchao                          # FP8 / Low VRAM mode
 ```
 
-Os modelos sêÂ£o baixados automaticamente do HuggingFace na primeira execuêÂ§êÂ£o.
+Os modelos são baixados automaticamente do HuggingFace na primeira execução.
 
 ---
 
@@ -71,80 +73,80 @@ Os modelos sêÂ£o baixados automaticamente do HuggingFace na primeira execu�
 ```bash
 source .venv/bin/activate
 python webui/app.py
-# ê¢â â http://localhost:7860
+# → http://localhost:7860
 ```
 
 Acesse de qualquer dispositivo na rede local via `http://<ip-do-servidor>:7860`.
 
 ---
 
-## Web UI ê¢â¬â Painel de GeraêÂ§êÂ£o
+## Web UI — Painel de Geração
 
-### Campos do formulêÂ¡rio
+### Campos do formulário
 
-| Campo | DescriêÂ§êÂ£o |
+| Campo | Descrição |
 |---|---|
-| **Task Type** | `reference_to_video` êÂ· `single_shot_extension` êÂ· `shot_switching_extension` êÂ· `talking_avatar` |
-| **Prompt** | DescriêÂ§êÂ£o textual do vêÂ­deo desejado |
-| **Reference Images** | Caminhos separados por vêÂ­rgula ê¢â¬â 1 a 4 imagens (`reference_to_video`) |
-| **Input Video** | Caminho local ou URL para tasks de extensêÂ£o |
+| **Task Type** | `reference_to_video` · `single_shot_extension` · `shot_switching_extension` · `talking_avatar` |
+| **Prompt** | Descrição textual do vídeo desejado |
+| **Reference Images** | Caminhos separados por vírgula — 1 a 4 imagens (`reference_to_video`) |
+| **Input Video** | Caminho local ou URL para tasks de extensão |
 | **Portrait Image** | Imagem de retrato para `talking_avatar` (jpg / png / gif / bmp) |
-| **Audio File** | êÂudio de conduêÂ§êÂ£o para `talking_avatar` (mp3 / wav êÂ· mêÂ¡x 200 s) |
-| **Resolution** | `480P` / `540P` / `720P` ê¢â¬â `talking_avatar` sêÂ³ aceita `480P` ou `720P` |
-| **Duration** | Segundos de saêÂ­da ê¢â¬â ignorado em `talking_avatar` (definido pelo êÂ¡udio) |
+| **Audio File** | Áudio de condução para `talking_avatar` (mp3 / wav · máx 200 s) |
+| **Resolution** | `480P` / `540P` / `720P` — `talking_avatar` só aceita `480P` ou `720P` |
+| **Duration** | Segundos de saída — ignorado em `talking_avatar` (definido pelo áudio) |
 | **Seed** | Semente para reprodutibilidade |
-| **Offload CPU** | Move modelos para CPU entre passes ê¢â¬â reduz VRAM |
-| **Low VRAM** | QuantizaêÂ§êÂ£o FP8 + block offload ê¢â¬â necessêÂ¡rio para `talking_avatar` em GPUs < 24 GB |
+| **Offload CPU** | Move modelos para CPU entre passes — reduz VRAM |
+| **Low VRAM** | Quantização FP8 + block offload — necessário para `talking_avatar` em GPUs < 24 GB |
 
-### BotêÂµes de aêÂ§êÂ£o
+### Botões de ação
 
-- **Gerar VêÂ­deo** ê¢â¬â inicia geraêÂ§êÂ£o imediata
-- **+ Fila** ê¢â¬â adiciona êÂ  fila simples (tab Fila)
+- **Gerar Vídeo** — inicia geração imediata
+- **+ Fila** — adiciona à fila simples (tab Fila)
 
 ---
 
-## Web UI ê¢â¬â Named Queues (ProduêÂ§êÂ£o em Batch)
+## Web UI — Named Queues (Produção em Batch)
 
-A aba **Fila** suporta filas nomeadas com mêÂºltiplas cenas. Ideal para produêÂ§êÂ£o de episêÂ³dios com dezenas de takes.
+A aba **Fila** suporta filas nomeadas com múltiplas cenas. Ideal para produção de episódios com dezenas de takes.
 
-### AêÂ§êÂµes por fila
+### Ações por fila
 
-| BotêÂ£o | AêÂ§êÂ£o |
+| Botão | Ação |
 |---|---|
-| **ê¢â â Importar** | Carrega um arquivo `.json` como nova fila nomeada |
-| **ê¢âÂ¶ Continuar** | Executa todas as cenas `idle` em sequêÂªncia, pula erros |
-| **ê¢â Â© Repetir do erro** | Reseta cenas com erro e retoma daquele ponto |
-| **ê¢â Âº Reiniciar do zero** | Reseta todas (incluindo `done`) e comeêÂ§a do inêÂ­cio |
-| **ê°Å¸Å½Â¬ Finalizar** | Concatena todos os vêÂ­deos `done` em um `.mp4` final via ffmpeg |
-| **ê°Å¸ââ** | Exclui a fila |
+| **↑ Importar** | Carrega um arquivo `.json` como nova fila nomeada |
+| **▶ Continuar** | Executa todas as cenas `idle` em sequência, pula erros |
+| **↩ Repetir do erro** | Reseta cenas com erro e retoma daquele ponto |
+| **↺ Reiniciar do zero** | Reseta todas (incluindo `done`) e começa do início |
+| **🎬 Finalizar** | Concatena todos os vídeos `done` em um `.mp4` final via ffmpeg |
+| **🗑** | Exclui a fila |
 
-Cada card de cena exibe status, tipo, resoluêÂ§êÂ£o e seed. Ao abrir a fila as cenas aparecem expandidas. Controles ê¢Å Å¾ (expandir todas) / ê¢Å Å¸ (colapsar todas) disponêÂ­veis.
+Cada card de cena exibe status, tipo, resolução e seed. Ao abrir a fila as cenas aparecem expandidas. Controles ⊞ (expandir todas) / ⊟ (colapsar todas) disponíveis.
 
-### EdiêÂ§êÂ£o de cena em runtime
+### Edição de cena em runtime
 
-Clique em ê¢ÅÂê¯Â¸Â em qualquer cena com status `idle` ou `error` para editar prompt, seed, resoluêÂ§êÂ£o, arquivos de referêÂªncia e outros campos ê¢â¬â sem precisar reiniciar o servidor.
+Clique em ✏️ em qualquer cena com status `idle` ou `error` para editar prompt, seed, resolução, arquivos de referência e outros campos — sem precisar reiniciar o servidor.
 
 ### API REST (PATCH)
 
 ```bash
-# Alterar parêÂ¢metros de uma cena especêÂ­fica
+# Alterar parâmetros de uma cena específica
 curl -X PATCH http://localhost:7860/nqueues/<fila_id>/jobs/<job_id> \
   -H "Content-Type: application/json" \
   -d '{"resolution": "720P", "seed": 9999, "prompt": "novo prompt"}'
 ```
 
-Campos protegidos (nêÂ£o alterêÂ¡veis): `id`, `nq_id`, `status`, `task_type`, `created_at`, `output_video`.
+Campos protegidos (não alteráveis): `id`, `nq_id`, `status`, `task_type`, `created_at`, `output_video`.
 
 ---
 
-## Formato JSON de EpisêÂ³dio
+## Formato JSON de Episódio
 
 Importe um arquivo `.json` com um array de cenas para criar uma fila nomeada. Tipos de task podem ser misturados no mesmo arquivo.
 
 ```json
 [
   {
-    "label": "C01-A êÂ· Corredor ê¢â¬â Estabelecimento",
+    "label": "C01-A · Corredor — Estabelecimento",
     "task_type": "reference_to_video",
     "prompt": "A modern school hallway on the first day of school...",
     "resolution": "540P",
@@ -159,7 +161,7 @@ Importe um arquivo `.json` com um array de cenas para criar uma fila nomeada. Ti
     ]
   },
   {
-    "label": "C01-B êÂ· Personagem A ê¢â¬â 'Foi mal!'",
+    "label": "C01-B · Personagem A — 'Foi mal!'",
     "task_type": "talking_avatar",
     "prompt": "A teenage girl, composed but slightly embarrassed, speaking a brief apology.",
     "resolution": "480P",
@@ -173,52 +175,52 @@ Importe um arquivo `.json` com um array de cenas para criar uma fila nomeada. Ti
 
 ### Campos por tipo de task
 
-| Campo | `reference_to_video` | `talking_avatar` | extensêÂ£o |
+| Campo | `reference_to_video` | `talking_avatar` | extensão |
 |---|---|---|---|
 | `label` | recomendado | recomendado | recomendado |
-| `task_type` | obrigatêÂ³rio | obrigatêÂ³rio | obrigatêÂ³rio |
-| `prompt` | obrigatêÂ³rio | obrigatêÂ³rio | obrigatêÂ³rio |
+| `task_type` | obrigatório | obrigatório | obrigatório |
+| `prompt` | obrigatório | obrigatório | obrigatório |
 | `resolution` | `480P`/`540P`/`720P` | **`480P` ou `720P`** | `480P`/`540P`/`720P` |
-| `duration` | obrigatêÂ³rio (segundos) | ê¢â¬â (definido pelo êÂ¡udio) | obrigatêÂ³rio |
+| `duration` | obrigatório (segundos) | — (definido pelo áudio) | obrigatório |
 | `seed` | opcional | opcional | opcional |
 | `offload` | opcional | opcional | opcional |
-| `low_vram` | opcional | **obrigatêÂ³rio** em < 24 GB | opcional |
-| `ref_imgs` | obrigatêÂ³rio (1ê¢â¬â4 caminhos) | ê¢â¬â | ê¢â¬â |
-| `input_image` | ê¢â¬â | obrigatêÂ³rio | ê¢â¬â |
-| `input_audio` | ê¢â¬â | obrigatêÂ³rio | ê¢â¬â |
-| `input_video` | ê¢â¬â | ê¢â¬â | obrigatêÂ³rio |
+| `low_vram` | opcional | **obrigatório** em < 24 GB | opcional |
+| `ref_imgs` | obrigatório (1–4 caminhos) | — | — |
+| `input_image` | — | obrigatório | — |
+| `input_audio` | — | obrigatório | — |
+| `input_video` | — | — | obrigatório |
 
-> ê¢Å¡Â ê¯Â¸Â **AtenêÂ§êÂ£o:** caminhos em `ref_imgs` nêÂ£o podem conter vêÂ­rgulas ê¢â¬â a CLI usa vêÂ­rgula como separador.
+> ⚠️ **Atenção:** caminhos em `ref_imgs` não podem conter vírgulas — a CLI usa vírgula como separador.
 
 ---
 
-## OrganizaêÂ§êÂ£o de Assets
+## Organização de Assets
 
 ```
 uploads/
-ê¢ââê¢ââ¬ê¢ââ¬ <projeto>/
-    ê¢ââê¢ââ¬ê¢ââ¬ <episodio>/
-        ê¢âÅê¢ââ¬ê¢ââ¬ cena01.png          # cenêÂ¡rios / planos de estabelecimento
-        ê¢âÅê¢ââ¬ê¢ââ¬ cena02.png
-        ê¢âÅê¢ââ¬ê¢ââ¬ personagem_a.png    # retratos de personagens (reutilizados entre cenas)
-        ê¢âÅê¢ââ¬ê¢ââ¬ personagem_b.png
-        ê¢ââê¢ââ¬ê¢ââ¬ c01_a_linha1.mp3    # êÂ¡udios (um por fala)
+└── <projeto>/
+    └── <episodio>/
+        ├── cena01.png          # cenários / planos de estabelecimento
+        ├── cena02.png
+        ├── personagem_a.png    # retratos de personagens (reutilizados entre cenas)
+        ├── personagem_b.png
+        └── c01_a_linha1.mp3    # áudios (um por fala)
 
 doc/
-ê¢ââê¢ââ¬ê¢ââ¬ ep01_primeiro_dia.json      # exemplo: 59 cenas (21 r2v + 38 talking_avatar)
+└── ep01_primeiro_dia.json      # exemplo: 59 cenas (21 r2v + 38 talking_avatar)
 ```
 
 ---
 
-## Modos de MemêÂ³ria
+## Modos de Memória
 
 | Modo | Flag | VRAM aprox. | Quando usar |
 |---|---|---|---|
-| Completo | _(nenhuma)_ | ~49 GB (14B) / ~38 GB (19B) | Multi-GPU de alto nêÂ­vel |
-| Offload | `--offload` | ~20 GB (14B) | GPU êÂºnica ê¢â°Â¥ 20 GB |
-| Low VRAM | `--low_vram` | ~12 GB (14B) / ~19 GB (19B) | GPU êÂºnica < 24 GB |
+| Completo | _(nenhuma)_ | ~49 GB (14B) / ~38 GB (19B) | Multi-GPU de alto nível |
+| Offload | `--offload` | ~20 GB (14B) | GPU única ≥ 20 GB |
+| Low VRAM | `--low_vram` | ~12 GB (14B) / ~19 GB (19B) | GPU única < 24 GB |
 
-Para Low VRAM, defina tambêÂ©m:
+Para Low VRAM, defina também:
 
 ```bash
 export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
@@ -226,19 +228,19 @@ export PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True"
 
 ### Notas sobre `talking_avatar` em Low VRAM
 
-- Usar sempre `--low_vram` (quantizaêÂ§êÂ£o FP8 + block offload)
-- Somente `480P` e `720P` sêÂ£o suportados (nêÂ£o `540P`)
-- Tempo estimado: ~50 s/step êâ 4 steps êâ N chunks (~3 chunks para 5 s de vêÂ­deo)
+- Usar sempre `--low_vram` (quantização FP8 + block offload)
+- Somente `480P` e `720P` são suportados (não `540P`)
+- Tempo estimado: ~50 s/step × 4 steps × N chunks (~3 chunks para 5 s de vídeo)
 
 ---
 
-## CLI ê¢â¬â ReferêÂªncia rêÂ¡pida
+## CLI — Referência rápida
 
 ```bash
 python3 generate_video.py \
   --task_type reference_to_video \
   --ref_imgs "img1.png,img2.png" \
-  --prompt "descriêÂ§êÂ£o do vêÂ­deo" \
+  --prompt "descrição do vídeo" \
   --resolution 540P \
   --duration 5 \
   --seed 42 \
@@ -255,16 +257,12 @@ python3 generate_video.py \
   --low_vram
 ```
 
-SaêÂ­da salva em `result/<task_type>/<seed>_<timestamp>.mp4`.
-Para `talking_avatar`, tambêÂ©m êÂ© gerado `<seed>_<timestamp>_with_audio.mp4` com o êÂ¡udio mixado.
+Saída salva em `result/<task_type>/<seed>_<timestamp>.mp4`.
+Para `talking_avatar`, também é gerado `<seed>_<timestamp>_with_audio.mp4` com o áudio mixado.
 
 ---
 
-## CrêÂ©ditos
+## Créditos
 
 Baseado em [SkyReels V3](https://github.com/SkyworkAI/SkyReels-V3) da [Skywork AI](https://skywork.ai).
-Agradecimentos aos projetos: [Wan 2.1](https://github.com/Wan-Video/Wan2.1) êÂ· [MultiTalk](https://github.com/MeiGen-AI/MultiTalk) êÂ· [xDiT](https://github.com/xdit-project/xDiT) êÂ· [diffusers](https://github.com/huggingface/diffusers).
-
----
-
-Projeto  - ARCKHÉe
+Agradecimentos aos projetos: [Wan 2.1](https://github.com/Wan-Video/Wan2.1) · [MultiTalk](https://github.com/MeiGen-AI/MultiTalk) · [xDiT](https://github.com/xdit-project/xDiT) · [diffusers](https://github.com/huggingface/diffusers).
