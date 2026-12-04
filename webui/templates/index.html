@@ -1257,7 +1257,7 @@
               <div class="card-actions">
                 <button class="card-btn card-btn-lock" onclick="toggleCardPrivacy(event, this)" title="Privado">🔒</button>
               </div>
-              <video src="/video/{{ v.path }}" muted></video>
+              <video src="/{{ v.path }}" muted></video>
               <div class="video-card-info">
                 <div class="name">{{ v.name }}</div>
                 <div class="meta">{{ v.task }} · {{ v.size }}</div>
@@ -1313,7 +1313,7 @@
           <button class="queue-btn" onclick="document.getElementById('queue-import-input').click()" title="Importar .json ou .md como nova fila">
             ↑ Importar
           </button>
-          <a class="queue-btn" href="/help" target="_blank" title="Ver formato e documentaçêo">? Ajuda</a>
+          <a class="queue-btn" href="/" target="_blank" title="Ver formato e documentaçêo">? Ajuda</a>
         </div>
 
         <!-- Running banner (shown when a named queue is executing) -->
@@ -1805,7 +1805,7 @@ function buildCard(v) {
     <div class="card-actions">
       <button class="card-btn card-btn-lock" onclick="toggleCardPrivacy(event, this)" title="Privado">🔒</button>
     </div>
-    <video src="/video/${v.path}" muted></video>
+    <video src="/${v.path}" muted></video>
     <div class="video-card-info">
       <div class="name">${v.name}</div>
       <div class="meta">${v.task} · ${v.size}</div>
@@ -1842,7 +1842,7 @@ function buildGaleriaCard(v) {
     <div class="card-actions">
       <button class="card-btn card-btn-lock" onclick="toggleCardPrivacy(event, this)" title="Privado">🔒</button>
     </div>
-    <video src="/video/${v.path}" muted></video>
+    <video src="/${v.path}" muted></video>
     <div class="video-card-info">
       <div class="name">${v.name}</div>
       <div class="meta">${v.task} · ${v.size}</div>
@@ -1878,7 +1878,7 @@ function playCardVideo(card) {
   document.querySelectorAll('.video-card').forEach(c => c.classList.remove('selected'));
   card.classList.add('selected');
   const player = document.getElementById('main-player');
-  player.src = '/video/' + path;
+  player.src = '/' + path;
   player.play();
   document.getElementById('player-section').style.display = 'block';
   document.getElementById('video-info').textContent = name + (meta ? ' · ' + meta : '');
@@ -1895,7 +1895,7 @@ function playVideoByPath(path) {
   }
   // Fallback: play without selecting a card
   const player = document.getElementById('main-player');
-  player.src = '/video/' + path;
+  player.src = '/' + path;
   player.play();
   document.getElementById('player-section').style.display = 'block';
   loadDetails(path);
@@ -2332,7 +2332,7 @@ function buildSceneCard(nqId, job) {
     if (type === 'video') {
       if (job.output_video) {
         const v = document.createElement('video');
-        v.src = '/video/' + job.output_video;
+        v.src = '/' + job.output_video;
         v.controls = true; v.autoplay = false;
         qvPanel.appendChild(v);
       }
@@ -2342,9 +2342,9 @@ function buildSceneCard(nqId, job) {
       if (refs.length) {
         refs.forEach(p => {
           const img = document.createElement('img');
-          img.src = '/file/' + p;
+          img.src = '/' + p;
           img.title = p.split('/').pop();
-          img.addEventListener('click', () => window.open('/file/' + p, '_blank'));
+          img.addEventListener('click', () => window.open('/' + p, '_blank'));
           wrap.appendChild(img);
         });
       } else {
@@ -2356,7 +2356,7 @@ function buildSceneCard(nqId, job) {
     } else if (type === 'audio') {
       if (job.input_audio) {
         const aud = document.createElement('audio');
-        aud.src = '/file/' + job.input_audio;
+        aud.src = '/' + job.input_audio;
         aud.controls = true;
         qvPanel.appendChild(aud);
         if (job.audio_bg) {
@@ -2365,7 +2365,7 @@ function buildSceneCard(nqId, job) {
           bgLbl.textContent = '🎵 Trilha de fundo: ' + job.audio_bg.split('/').pop();
           qvPanel.appendChild(bgLbl);
           const bgAud = document.createElement('audio');
-          bgAud.src = '/file/' + job.audio_bg;
+          bgAud.src = '/' + job.audio_bg;
           bgAud.controls = true;
           qvPanel.appendChild(bgAud);
         }
@@ -2441,7 +2441,7 @@ function buildSceneCard(nqId, job) {
   if (job.output_video) {
     const vid = document.createElement('video');
     vid.className = 'nq-scene-video';
-    vid.src = '/video/' + job.output_video;
+    vid.src = '/' + job.output_video;
     vid.controls = true;
     body.appendChild(vid);
   } else {
@@ -2682,7 +2682,7 @@ function showFinalizedVideo(path, sceneCount) {
         <button onclick="this.closest('#nq-finalized-panel').remove()">✕</button>
       </div>
     </div>
-    <video src="/video/${path}" controls style="width:100%;border-radius:6px;margin-top:8px"></video>
+    <video src="/${path}" controls style="width:100%;border-radius:6px;margin-top:8px"></video>
     <div style="margin-top:6px;font-size:.75rem;color:#666">${path}</div>
   `;
   document.getElementById('nq-detail-view').insertBefore(
@@ -3011,7 +3011,7 @@ async function loadProjectDetail(name) {
         ? `<div class="proj-fig-grid" id="${subId}">
              ${files.length
                ? files.map(f => `<div class="proj-fig-thumb" title="${f.name}">
-                   <img src="/file/${f.path}" onclick="window.open('/file/${f.path}','_blank')">
+                   <img src="/${f.path}" onclick="window.open('/${f.path}','_blank')">
                    <button class="proj-fig-del" onclick="deleteProjectFile('${name}','${sub}','${f.name}',this)" title="Remover">✕</button>
                  </div>`).join('')
                : '<div style="color:#444;padding:4px 14px;font-size:.8rem">Vazio — adicione imagens de figurantes ou serêo gerados automaticamente</div>'}
@@ -3078,8 +3078,8 @@ function renderProjImgView(projName, view) {
       ${files.map(f => {
         const safeName = f.name.replace(/'/g, "\\'");
         return `<div style="position:relative;flex-shrink:0;cursor:pointer" title="${f.name}"
-                     onclick="showProjImgPreview('/file/${f.path}','${safeName}')">
-          <img src="/file/${f.path}" style="height:90px;width:135px;object-fit:cover;border-radius:6px;border:1px solid #2a2a3a;display:block;transition:border-color .15s"
+                     onclick="showProjImgPreview('/${f.path}','${safeName}')">
+          <img src="/${f.path}" style="height:90px;width:135px;object-fit:cover;border-radius:6px;border:1px solid #2a2a3a;display:block;transition:border-color .15s"
                onmouseover="this.style.borderColor='#7c3aed'" onmouseout="this.style.borderColor='#2a2a3a'">
           <button onclick="event.stopPropagation();deleteProjectFile('${projName}','imagens','${safeName}')"
                   style="position:absolute;top:3px;right:3px;background:#1a0a0a;border:1px solid #4a2020;border-radius:3px;color:#f87171;font-size:.65rem;padding:1px 5px;cursor:pointer;opacity:0;transition:opacity .15s"
@@ -3426,7 +3426,7 @@ async function openEpisodeGallery(nqId) {
     for (const p of g.images) {
       const name = p.split('/').pop();
       html += `<div style="position:relative" title="${esc(name)}">
-        <img src="/file/${encodeURIComponent(p)}" style="width:100px;height:60px;object-fit:cover;border-radius:4px;border:1px solid #1a1a2a;cursor:pointer" onclick="window.open('/file/${encodeURIComponent(p)}','_blank')">
+        <img src="/${encodeURIComponent(p)}" style="width:100px;height:60px;object-fit:cover;border-radius:4px;border:1px solid #1a1a2a;cursor:pointer" onclick="window.open('/${encodeURIComponent(p)}','_blank')">
         <div style="font-size:.6rem;color:#555;text-align:center;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</div>
       </div>`;
     }
@@ -3440,7 +3440,7 @@ async function openEpisodeGallery(nqId) {
       const name = p.split('/').pop().replace(/\.mp3$/i,'');
       html += `<div style="display:flex;align-items:center;gap:8px;background:#0d0d1a;border-radius:4px;padding:4px 8px">
         <span style="color:#888;font-size:.75rem;min-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span>
-        <audio controls src="/file/${encodeURIComponent(p)}" style="height:26px;flex:1;min-width:0"></audio>
+        <audio controls src="/${encodeURIComponent(p)}" style="height:26px;flex:1;min-width:0"></audio>
       </div>`;
     }
     html += '</div></div>';
@@ -3452,7 +3452,7 @@ async function openEpisodeGallery(nqId) {
     for (const p of g.videos) {
       const name = p.split('/').pop();
       html += `<div style="text-align:center">
-        <video src="/file/${encodeURIComponent(p)}" style="width:160px;height:90px;object-fit:cover;border-radius:4px;border:1px solid #1a1a2a;cursor:pointer" onclick="playVideoByPath('${p.replace(/'/g,"\\'")}')"></video>
+        <video src="/${encodeURIComponent(p)}" style="width:160px;height:90px;object-fit:cover;border-radius:4px;border:1px solid #1a1a2a;cursor:pointer" onclick="playVideoByPath('${p.replace(/'/g,"\\'")}')"></video>
         <div style="font-size:.6rem;color:#555;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</div>
       </div>`;
     }
@@ -3748,7 +3748,7 @@ function renderGenImgView(view) {
         const chk = isChecked(p) ? 'checked' : '';
         return `<label style="cursor:pointer;position:relative;flex-shrink:0" title="${name}">
           <input type="checkbox" name="gen-ref-img" value="${p}" ${chk} style="position:absolute;top:3px;left:3px;z-index:1;accent-color:#7c3aed">
-          <img src="/file/${p}" style="height:72px;width:108px;object-fit:cover;border-radius:5px;border:2px solid ${isChecked(p)?'#7c3aed':'#333'};display:block;transition:border-color .15s"
+          <img src="/${p}" style="height:72px;width:108px;object-fit:cover;border-radius:5px;border:2px solid ${isChecked(p)?'#7c3aed':'#333'};display:block;transition:border-color .15s"
                onload="this.previousElementSibling.addEventListener('change',e=>this.style.borderColor=e.target.checked?'#7c3aed':'#333')">
         </label>`;
       }).join('')}
@@ -3762,7 +3762,7 @@ function renderGenImgView(view) {
         const bg = i % 2 === 0 ? '#0a0a12' : '#0d0d18';
         return `<label style="display:flex;align-items:center;gap:10px;padding:6px 10px;cursor:pointer;background:${bg};border-bottom:1px solid #1a1a28">
           <input type="checkbox" name="gen-ref-img" value="${p}" ${chk} style="accent-color:#7c3aed;flex-shrink:0">
-          <img src="/file/${p}" style="height:36px;width:54px;object-fit:cover;border-radius:3px;border:1px solid #333;flex-shrink:0">
+          <img src="/${p}" style="height:36px;width:54px;object-fit:cover;border-radius:3px;border:1px solid #333;flex-shrink:0">
           <span style="font-size:.8rem;color:#ccc;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${name}</span>
         </label>`;
       }).join('')}
@@ -3837,7 +3837,7 @@ function resetGenEpisodeModal() {
 async function loadGenEpDoc(path) {
   if (!path) return;
   try {
-    const res = await fetch(`/file/${path}`);
+    const res = await fetch(`/${path}`);
     if (!res.ok) return;
     const text = await res.text();
     const ta = document.getElementById('gen-ep-concept');
@@ -4009,7 +4009,7 @@ function renderGenPreview() {
     if (refs.length) {
       thumbs = '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">' +
         refs.slice(0, 4).map(p =>
-          `<img src="/file/${p}" style="height:44px;width:66px;object-fit:cover;border-radius:4px;border:1px solid #333" title="${p.split('/').pop()}">`
+          `<img src="/${p}" style="height:44px;width:66px;object-fit:cover;border-radius:4px;border:1px solid #333" title="${p.split('/').pop()}">`
         ).join('') +
         '</div>';
     }
