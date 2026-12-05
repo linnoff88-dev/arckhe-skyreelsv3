@@ -121,7 +121,7 @@ Para cada cena:
 
 ### 🎵 Música
 
--   Trilha cARCKHÉtográfica
+-   Trilha cinematográfica
 -   Loop base ou faixa completa
 
 Arquivos organizados:
@@ -143,7 +143,7 @@ Saídas: - MP4 horizontal - MP4 vertical - Trailer automático
 
 ## 🔟 Montagem Final
 
-Sistema: - Junta cenas - Equaliza áudio - Aplica LUT cARCKHÉtográfico -
+Sistema: - Junta cenas - Equaliza áudio - Aplica LUT cinematográfico -
 Adiciona créditos - Exporta versêo final
 
 Status final: - rendered - final

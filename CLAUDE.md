@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 SkyReels V3 is a multimodal video generation framework built on diffusion transformers. It supports four tasks:
 - **reference_to_video** – generate video from 1–4 reference images + text prompt (14B model)
 - **single_shot_extension** – extend an existing video 5–30 seconds (14B model)
-- **shot_switching_extension** – extend video with cARCKHÉtic shot transitions, max 5s (14B model)
+- **shot_switching_extension** – extend video with cinematic shot transitions, max 5s (14B model)
 - **talking_avatar** – generate talking avatar from a portrait image + audio up to 200s (19B model)
 
 ## Installation
